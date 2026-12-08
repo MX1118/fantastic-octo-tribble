@@ -99,6 +99,23 @@
     .toggle-checkbox:checked + .toggle-label {
       background-color: #ec4899;
     }
+
+    /* 美化滚动条 */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(253, 242, 248, 0.6);
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.35);
+      border-radius: 999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(244, 114, 182, 0.6);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center px-4 py-6 sm:py-10 selection:bg-pink-200 relative">
@@ -110,7 +127,7 @@
     <span class="floating-sparkle text-2xl sm:text-3xl bottom-[22%] left-[6%]" style="animation-delay: 2.1s;">🎀</span>
     <span class="floating-sparkle text-xl sm:text-2xl bottom-[14%] right-[9%]" style="animation-delay: 3.0s;">🌷</span>
     <span class="floating-sparkle text-lg sm:text-xl top-[48%] left-[4%]" style="animation-delay: 1.7s;">🍓</span>
-    <span class="floating-sparkle text-lg sm:text-xl top-[55%] right-[5%]" style="animation-delay: 2.6s;">💖</span>
+    <span class="floating-sparkle text-lg sm:text-xl top-[55%] right-[5%]" style="animation-delay: 2.6s;">🧋</span>
   </div>
 
   <!-- 全局消息提示框（替代 alert） -->
@@ -147,7 +164,7 @@
       杨子今天吃什么
     </h1>
     <p class="text-xs sm:text-sm text-gray-500 mt-1.5" id="headerSubtitle">
-      智能识别当前所在城市与商圈，自动唤醒美团 / 京东 / 淘宝等平台
+      早饭包子油条稀饭 · 午晚正餐 · 奶茶饮料零食甜点全覆盖
     </p>
   </header>
 
@@ -170,21 +187,24 @@
       </div>
 
       <div class="text-xs font-semibold text-gray-400 mb-2">热门城市与高校商圈</div>
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1" id="cityGrid">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-64 overflow-y-auto pr-1 custom-scrollbar" id="cityGrid">
         <!-- 动态渲染城市按钮 -->
       </div>
     </div>
   </div>
 
   <!-- 主体容器：桌面端双栏/移动端单栏自适应 -->
-  <main class="relative z-10 w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+  <main class="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
     
     <!-- 左侧：转盘核心互动区 -->
     <section class="lg:col-span-6 flex flex-col items-center bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-sm border border-pink-100">
       
       <!-- 顶部音效开关与状态栏 -->
       <div class="w-full flex justify-between items-center mb-4">
-        <span class="text-xs font-medium text-gray-400" id="itemCountLabel">当前共 28 款美食</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-rose-600 bg-rose-50 px-2.5 py-1 rounded-full" id="currentSceneTag">🔥 全部美食</span>
+          <span class="text-xs font-medium text-gray-400" id="itemCountLabel">共 68 款</span>
+        </div>
         <button id="soundToggleBtn" onclick="toggleSound()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-orange-50 text-orange-600 hover:bg-orange-100 transition cursor-pointer">
           <span id="soundIcon">🔊</span>
           <span id="soundText">音效已开</span>
@@ -192,7 +212,7 @@
       </div>
 
       <!-- 转盘容器 -->
-      <div class="relative w-full max-w-[320px] sm:max-w-[360px] aspect-square my-2 flex items-center justify-center">
+      <div class="relative w-full max-w-[330px] sm:max-w-[375px] aspect-square my-2 flex items-center justify-center">
         <!-- 顶部指针 -->
         <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
           <div class="w-4 h-4 rounded-full bg-rose-600 border-2 border-white shadow-md -mb-1.5 z-10"></div>
@@ -243,7 +263,7 @@
         </div>
         
         <div class="my-3 text-center py-3 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 rounded-2xl border border-orange-100">
-          <p class="text-xs text-gray-500 mb-1">今天就吃这个吧！</p>
+          <p class="text-xs text-gray-500 mb-1">今天就吃/喝这个吧！</p>
           <h2 id="resultFood" class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">淮南牛肉汤</h2>
           <p id="resultShopName" class="text-xs font-bold text-rose-600 mt-1.5">🏪 推荐店家：正宗淮南牛肉汤馆</p>
         </div>
@@ -253,10 +273,10 @@
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-bold text-gray-700 flex items-center gap-1">
               <span>🍱</span>
-              <span>选个具体套餐（点击即带入搜索）：</span>
+              <span>选个具体套餐/口味（点击即带入搜索）：</span>
             </span>
             <button onclick="spinCombosOnWheel()" class="text-[11px] font-bold text-orange-600 hover:text-orange-700 bg-orange-100/80 hover:bg-orange-200/70 px-2.5 py-1 rounded-lg transition cursor-pointer">
-              🎡 把这些套餐放进转盘再转一次
+              🎡 把这些放进转盘再转一次
             </button>
           </div>
           <div id="comboChips" class="flex flex-wrap gap-1.5">
@@ -264,7 +284,7 @@
           </div>
         </div>
 
-        <!-- 各平台价格一览对比栏（醒目展示） -->
+        <!-- 各平台价格一览对比栏 -->
         <div id="priceOverviewBar" class="mb-3.5 p-3 rounded-2xl bg-gradient-to-r from-pink-50/90 via-purple-50/80 to-amber-50/80 border border-pink-200/80">
           <div class="flex items-center justify-between gap-2 mb-2">
             <span class="text-xs font-extrabold text-pink-700 flex items-center gap-1">
@@ -338,7 +358,7 @@
         </div>
 
         <p id="priceDisclaimer" class="mt-2.5 text-[11px] text-center text-gray-400">
-          * 价格为周边商圈单人/套餐参考起售价（含常见红包券后估算），实际到手价以各 App 实时结算与配送费为准
+          * 价格为周边商圈参考起售价（含常见红包券后估算），实际到手价以各 App 实时结算与配送费为准
         </p>
 
         <!-- 浏览器拦截/沙盒环境专用：手动直达兜底提示栏 -->
@@ -362,26 +382,35 @@
         <div class="flex items-center justify-between mb-3">
           <div>
             <h3 id="menuLibraryTitle" class="text-base font-bold text-gray-900">周边美食雷达库</h3>
-            <p class="text-xs text-gray-400 mt-0.5">支持一键切换场景分类，也可手动增删</p>
+            <p class="text-xs text-gray-400 mt-0.5">按早饭、午饭、晚饭、奶茶饮料、零食小吃甜点自由切换</p>
           </div>
           <button onclick="resetDefault()" class="text-xs font-semibold text-orange-600 hover:text-orange-700 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-xl transition cursor-pointer shrink-0">
             全部混转
           </button>
         </div>
 
-        <!-- 场景分类一键切换标签栏 -->
+        <!-- 全时段与全品类场景分类一键切换标签栏 -->
         <div class="flex flex-wrap gap-1.5 mb-4 pb-3 border-b border-gray-100">
           <button onclick="applyPreset('all')" id="presetAllBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-orange-500 text-white shadow-xs transition cursor-pointer" data-preset="all">
             🔥 全部推荐
           </button>
+          <button onclick="applyPreset('breakfast')" id="presetBreakfastBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="breakfast">
+            🌅 早饭早点
+          </button>
+          <button onclick="applyPreset('lunch')" id="presetLunchBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="lunch">
+            ☀️ 午饭硬菜
+          </button>
+          <button onclick="applyPreset('dinner')" id="presetDinnerBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="dinner">
+            🌙 晚饭夜宵
+          </button>
+          <button onclick="applyPreset('drinks')" id="presetDrinksBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-pink-50 hover:text-pink-600 transition cursor-pointer" data-preset="drinks">
+            🧋 奶茶饮料
+          </button>
+          <button onclick="applyPreset('snacks')" id="presetSnacksBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-pink-50 hover:text-pink-600 transition cursor-pointer" data-preset="snacks">
+            🍰 零食小吃甜点
+          </button>
           <button onclick="applyPreset('local')" id="presetLocalBtn" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="local">
-            🥟 本地特色小吃
-          </button>
-          <button onclick="applyPreset('meal')" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="meal">
-            🍛 热门硬菜正餐
-          </button>
-          <button onclick="applyPreset('night')" class="preset-btn text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-100 text-gray-600 hover:bg-orange-50 hover:text-orange-600 transition cursor-pointer" data-preset="night">
-            🍢 轻食简餐夜宵
+            🥟 本地特色
           </button>
         </div>
 
@@ -390,8 +419,8 @@
           <input 
             type="text" 
             id="foodInput" 
-            maxlength="12"
-            placeholder="输入想吃的，如：火锅、煲仔饭..." 
+            maxlength="14"
+            placeholder="输入想吃的，如：酱香饼、杨枝甘露、小蛋糕..." 
             onkeypress="if(event.key==='Enter') addFood()"
             class="flex-1 bg-gray-50 border border-gray-200 focus:bg-white focus:border-orange-400 rounded-xl px-3.5 py-2.5 text-sm outline-none transition"
           />
@@ -401,7 +430,7 @@
         </div>
 
         <!-- 美食标签列表 -->
-        <div id="tagsContainer" class="flex flex-wrap gap-2 max-h-60 overflow-y-auto pr-1">
+        <div id="tagsContainer" class="flex flex-wrap gap-2 max-h-64 overflow-y-auto pr-1 custom-scrollbar">
           <!-- 动态渲染标签 -->
         </div>
       </div>
@@ -410,7 +439,7 @@
       <div class="bg-amber-50/80 border border-amber-200/60 rounded-2xl p-4 text-xs text-amber-800 leading-relaxed flex items-start gap-2.5">
         <span class="text-base shrink-0">💡</span>
         <div>
-          <strong>平台比价与唤醒说明：</strong>已针对美团、京东秒送、淘宝小时达/饿了么等平台接入原生唤醒协议。在手机浏览器中点击对应按钮即可直达搜索比价页；若未安装 App 或在电脑端，1.5 秒后自动切换至网页版。
+          <strong>全时段点单与唤醒说明：</strong>已收录早饭（包子/油条/稀饭/煎饼）、午饭、晚饭、奶茶饮料及零食甜点。在手机浏览器中点击平台按钮可直达比价；若想快速点奶茶或早餐，可在上方分类标签一键切换专属转盘！
         </div>
       </div>
 
@@ -420,18 +449,37 @@
   <script>
     /**
      * ==========================================
-     * 1. 多城市/区域特色美食库 & 全局状态
+     * 1. 全时段美食库（早饭/午饭/晚饭/奶茶饮料/零食小吃甜点）
      * ==========================================
      */
-    const COMMON_MEALS = [
-      "隆江猪脚饭", "黄焖鸡米饭", "重庆鸡公煲", "东北粘糊麻辣烫",
-      "木桶饭小炒肉", "酸菜鱼米饭", "烤肉拌饭", "沙县小吃鸭腿饭",
-      "兰州牛肉拉面", "螺蛳粉加炸蛋"
+    const COMMON_BREAKFAST = [
+      "包子豆浆组合", "酥脆油条配豆腐脑", "皮蛋瘦肉粥配油条", "八宝稀饭配咸鸭蛋",
+      "煎饼果子加薄脆", "鲜肉小笼包配紫菜汤", "鸡蛋灌饼加里脊", "牛肉水煎包配胡辣汤",
+      "手抓饼加培根煎蛋", "广式虾饺烧卖早茶", "老面酱肉包配小米粥", "糯米鸡配现磨豆浆"
     ];
 
-    const COMMON_NIGHT = [
-      "脆皮五花肉卷饼", "铁板炒饭炒面", "韩式炸鸡啤酒", "轻食鸡胸肉沙拉",
-      "广式肠粉皇", "关东煮全家福", "烤冷面加肠", "麦当劳板烧堡"
+    const COMMON_LUNCH = [
+      "隆江猪脚饭", "黄焖鸡米饭", "辣椒炒肉木桶饭", "酸菜鱼米饭",
+      "烤肉拌饭", "沙县小吃鸭腿饭", "兰州牛肉拉面", "螺蛳粉加炸蛋",
+      "农家小碗菜套餐", "咖喱鸡排滑蛋饭", "石锅拌饭配大酱汤", "广式叉烧烧鸭双拼饭"
+    ];
+
+    const COMMON_DINNER = [
+      "重庆鸡公煲", "东北粘糊麻辣烫", "麻辣香锅大满足", "脆皮五花肉卷饼",
+      "铁板炒饭炒面", "韩式炸鸡啤酒", "轻食鸡胸肉沙拉", "寿喜烧肥牛火锅",
+      "东北铁锅炖排骨", "烤串大排档拼盘", "广式煲仔饭", "关东煮全家福"
+    ];
+
+    const COMMON_DRINKS = [
+      "霸王茶姬伯牙绝弦", "喜茶多肉葡萄", "蜜雪冰城冰鲜柠檬水", "瑞幸生椰拿铁",
+      "古茗超A芝士葡萄", "茶百道杨枝甘露", "沪上阿姨血糯米奶茶", "一点点波霸奶茶",
+      "库迪潘帕斯蓝生酪拿铁", "CoCo鲜百香双响炮", "益禾堂烤奶", "书亦烧仙草"
+    ];
+
+    const COMMON_SNACKS = [
+      "杨枝甘露双皮奶", "提拉米苏巴斯克蛋糕", "芋泥麻薯波波杯", "冰糖葫芦草莓串",
+      "脆皮炸鲜奶鸡蛋仔", "章鱼小丸子拼臭豆腐", "绝味鸭脖卤味拼盘", "烤冷面加双肠双蛋",
+      "广式布拉肠粉皇", "奥尔良烤翅薯条桶", "葡式蛋挞配泡芙", "薯片辣条追剧零食包"
     ];
 
     const CITY_FOOD_DB = {
@@ -441,60 +489,54 @@
         local: [
           "淮南牛肉汤", "庐州烤鸭店鸭油烧饼", "三河米饺",
           "老乡鸡肥西老母鸡汤", "蒸小皖蒸菜", "合肥小龙虾拌面",
-          "吴山贡鹅饭", "包公鱼套餐", "肥东公和堂狮子头", "徽州臭鳜鱼盖饭"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "吴山贡鹅饭", "包公鱼套餐", "肥东公和堂狮子头", "徽州臭鳜鱼盖饭",
+          "卡旺卡全套奶茶", "詹记桃酥无水蜂蜜蛋糕"
+        ]
       },
       shanghai: {
         label: "上海市 · 周边美食商圈",
         shortName: "上海",
         local: [
           "本帮红烧肉盖饭", "生煎包配牛肉粉丝汤", "油墩子配咸豆浆",
-          "葱油拌面配炸猪排", "响油鳝丝面", "荠菜大肉馄饨"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "葱油拌面配炸猪排", "响油鳝丝面", "荠菜大肉馄饨",
+          "国际饭店蝴蝶酥", "桂花拉糕配酒酿圆子"
+        ]
       },
       beijing: {
         label: "北京市 · 周边美食商圈",
         shortName: "北京",
         local: [
           "老北京炸酱面", "卤煮火烧", "爆肚配烧饼",
-          "京味烤鸭卷饼", "门钉肉饼配小米粥", "宫保鸡丁盖饭"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "京味烤鸭卷饼", "门钉肉饼配小米粥", "宫保鸡丁盖饭",
+          "老北京酸奶配驴打滚", "糖火烧配豆腐脑"
+        ]
       },
       guangzhou: {
         label: "广州市 · 周边美食商圈",
         shortName: "广州",
         local: [
-          "广式烧鹅饭", "白切鸡配姜葱捞面", "云吞面",
-          "煲仔饭", "艇仔粥配油条", "豉汁排骨饭"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "广式烧鹅饭", "白切鸡配姜葱捞面", "鲜虾云吞面",
+          "腊味煲仔饭", "艇仔粥配炸油条", "豉汁排骨饭",
+          "姜撞奶配双皮奶", "陈添记爽鱼皮"
+        ]
       },
       chengdu: {
         label: "成都市 · 周边美食商圈",
         shortName: "成都",
         local: [
           "冒菜加冒脑花", "回锅肉盖饭", "担担面配钟水饺",
-          "串串香", "肥肠粉配军屯锅盔", "兔头配冷吃兔"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "乐山钵钵鸡串串", "肥肠粉配军屯锅盔", "兔头配冷吃兔",
+          "红糖冰粉配三大炮", "蛋烘糕奶油肉松"
+        ]
       },
       default: {
         label: "当前所在城市 · 周边美食",
         shortName: "当前城市",
         local: [
           "淮南牛肉汤", "老乡鸡肥西老母鸡汤", "本帮红烧肉盖饭",
-          "老北京炸酱面", "广式烧鹅饭", "冒菜加冒脑花"
-        ],
-        meal: COMMON_MEALS,
-        night: COMMON_NIGHT
+          "老北京炸酱面", "广式烧鹅饭", "冒菜加冒脑花",
+          "生煎包配牛肉粉丝汤", "艇仔粥配炸油条"
+        ]
       }
     };
 
@@ -505,8 +547,19 @@
       "#a855f7", "#ec4899", "#f97316", "#2dd4bf"
     ];
 
+    const PRESET_NAMES = {
+      all: "🔥 全部美食",
+      breakfast: "🌅 早饭早点",
+      lunch: "☀️ 午饭硬菜",
+      dinner: "🌙 晚饭夜宵",
+      drinks: "🧋 奶茶饮料",
+      snacks: "🍰 零食小吃甜点",
+      local: "🥟 本地特色"
+    };
+
     let currentRegionKey = "hefei";
     let currentLocationDisplay = CITY_FOOD_DB.hefei.label;
+    let currentPresetKey = "all";
     let foods = [];
     let currentAngle = 0;
     let isSpinning = false;
@@ -525,10 +578,20 @@
     function getPresetsForRegion(regionKey) {
       const region = CITY_FOOD_DB[regionKey] || CITY_FOOD_DB.default;
       const local = region.local || CITY_FOOD_DB.default.local;
-      const meal = region.meal || COMMON_MEALS;
-      const night = region.night || COMMON_NIGHT;
-      const all = Array.from(new Set([...local, ...meal, ...night]));
-      return { all, local, meal, night };
+      const breakfast = COMMON_BREAKFAST;
+      const lunch = COMMON_LUNCH;
+      const dinner = COMMON_DINNER;
+      const drinks = COMMON_DRINKS;
+      const snacks = COMMON_SNACKS;
+      const all = Array.from(new Set([
+        ...local,
+        ...breakfast,
+        ...lunch,
+        ...dinner,
+        ...drinks,
+        ...snacks
+      ]));
+      return { all, local, breakfast, lunch, dinner, drinks, snacks };
     }
 
     function matchRegionByText(text) {
@@ -557,7 +620,7 @@
 
       const menuTitleEl = document.getElementById("menuLibraryTitle");
       if (menuTitleEl) {
-        menuTitleEl.innerText = `${CITY_FOOD_DB[currentRegionKey].shortName}周边美食雷达库`;
+        menuTitleEl.innerText = `${CITY_FOOD_DB[currentRegionKey].shortName}周边全时段美食库`;
       }
 
       try {
@@ -569,13 +632,20 @@
 
       if (shouldSwitchFoods && !isSpinning) {
         const presets = getPresetsForRegion(currentRegionKey);
-        foods = [...presets.all];
+        foods = [...(presets[currentPresetKey] || presets.all)];
         saveData();
         renderTags();
         drawWheel();
-        const allBtn = document.getElementById("presetAllBtn");
-        if (allBtn) allBtn.innerText = `🔥 全部${foods.length}款`;
-        setActivePresetButton("all");
+        updateAllPresetBtnCount();
+        setActivePresetButton(currentPresetKey);
+      }
+    }
+
+    function updateAllPresetBtnCount() {
+      const presets = getPresetsForRegion(currentRegionKey);
+      const allBtn = document.getElementById("presetAllBtn");
+      if (allBtn) {
+        allBtn.innerText = `🔥 全部${presets.all.length}款`;
       }
     }
 
@@ -657,8 +727,87 @@
       } catch (e) {}
     }
 
-    // 商家细分套餐与经典吃法映射表（涵盖合肥及常见连锁）
+    /**
+     * ==========================================
+     * 2. 商家细分套餐与经典吃法映射表（早饭/正餐/奶茶/零食甜点）
+     * ==========================================
+     */
     const FOOD_COMBOS_DB = {
+      // --- 早饭早点（包子/油条/稀饭等） ---
+      "包子豆浆组合": {
+        shop: "巴比馒头 / 老面鲜肉包铺",
+        combos: [
+          "招牌鲜肉大包2个+现磨原味豆浆", "香菇青菜包+梅干菜肉包+黑豆浆", "灌汤小笼包1笼+红枣豆浆", "奥尔良鸡肉包+茶叶蛋+豆浆"
+        ]
+      },
+      "酥脆油条配豆腐脑": {
+        shop: "永和大王 / 传统早点铺",
+        combos: [
+          "现炸安心大油条2根+咸香豆腐脑", "油条+甜豆腐脑+五香茶叶蛋", "油条泡豆浆+葱油花卷经典餐", "脆皮油条+胡辣汤双拼早点"
+        ]
+      },
+      "皮蛋瘦肉粥配油条": {
+        shop: "曼玲粥店 / 三米粥铺",
+        combos: [
+          "招牌皮蛋瘦肉粥+现炸油条1根", "皮蛋瘦肉粥+香煎韭菜盒子+卤蛋", "状元及第粥+生煎包3只套餐", "皮蛋瘦肉粥+酱香饼暖胃早餐"
+        ]
+      },
+      "八宝稀饭配咸鸭蛋": {
+        shop: "家常营养粥铺",
+        combos: [
+          "软糯八宝稀饭+高邮流油咸鸭蛋", "小米南瓜稀饭+肉松+榨菜丝+馒头", "黑米红豆稀饭+手工菜包2个", "白稀饭+外婆菜+煎荷包蛋套餐"
+        ]
+      },
+      "煎饼果子加薄脆": {
+        shop: "老天津卫煎饼果子",
+        combos: [
+          "双蛋加薄脆+烤肠招牌煎饼果子", "里脊肉+鸡柳+薄脆全家福煎饼", "辣条肉松+双蛋煎饼果子+豆浆"
+        ]
+      },
+      "鲜肉小笼包配紫菜汤": {
+        shop: "杭州小笼包 / 嵊州小吃",
+        combos: [
+          "老面鲜肉小笼包1笼+紫菜虾皮汤", "灌汤小笼包+老鸭粉丝汤早午餐", "葱油拌面+鲜肉小笼包半笼"
+        ]
+      },
+      "鸡蛋灌饼加里脊": {
+        shop: "酥脆鸡蛋灌饼摊",
+        combos: [
+          "招牌鸡蛋灌饼+里脊肉+烤肠+生菜", "双蛋鸡蛋灌饼+培根+秘制甜面酱", "鸡蛋灌饼+鸡柳+原味豆浆套餐"
+        ]
+      },
+      "牛肉水煎包配胡辣汤": {
+        shop: "河南逍遥镇胡辣汤·水煎包",
+        combos: [
+          "脆底牛肉水煎包6个+两掺胡辣汤", "韭菜鸡蛋水煎包+牛肉胡辣汤", "水煎包+油条+豆腐脑豪华早点"
+        ]
+      },
+      "手抓饼加培根煎蛋": {
+        shop: "台湾风味手抓饼",
+        combos: [
+          "培根+煎蛋+鸡排豪华手抓饼", "金枪鱼玉米+芝士片+煎蛋手抓饼", "里脊肉+火腿肠+生菜手抓饼"
+        ]
+      },
+      "广式虾饺烧卖早茶": {
+        shop: "点都德 / 广式茶餐厅",
+        combos: [
+          "金牌虾饺皇+蟹籽烧卖皇双拼", "蜜汁叉烧包+金钱肚+艇仔粥", "红米肠+流沙包+菊花普洱茶"
+        ]
+      },
+      "老面酱肉包配小米粥": {
+        shop: "老字号面点铺",
+        combos: [
+          "秘制酱肉包2个+黄金小米粥", "粉丝包+豆沙包+小米粥+卤蛋", "酱肉大包+老豆腐脑早餐"
+        ]
+      },
+      "糯米鸡配现磨豆浆": {
+        shop: "便利店 / 广式早点铺",
+        combos: [
+          "荷叶糯米鸡1只+温热现磨豆浆", "蛋黄肉粽+糯米鸡+美式咖啡", "糯米鸡+烧卖4只+豆浆"
+        ]
+      },
+
+      // --- 本地特色与正餐 ---
       "淮南牛肉汤": {
         shop: "正宗淮南牛肉汤馆（经开/大学城店）",
         combos: [
@@ -743,7 +892,7 @@
           "老式麻酱粘糊麻辣烫+炸蛋", "全荤肉食主义麻辣烫+响铃卷", "蔬菜菌菇轻负担麻酱麻辣烫", "麻辣拌干拌加麻加辣豪华碗"
         ]
       },
-      "木桶饭小炒肉": {
+      "辣椒炒肉木桶饭": {
         shop: "湘当农家木桶饭",
         combos: [
           "农家一碗香+辣椒炒肉木桶饭", "外婆菜炒鸡蛋+青椒肉丝木桶饭", "酸豆角肉末+香干回锅肉双拼", "鱼香肉丝+红烧茄子经典木桶饭"
@@ -764,7 +913,7 @@
       "沙县小吃鸭腿饭": {
         shop: "沙县小吃",
         combos: [
-          "卤鸭腿饭+卤蛋豆干青菜套餐", "飘香拌面+扁肉（混沌）经典双拼", "乌鸡炖罐+蒸饺两笼套餐", "鸡腿饭+党参鸽子汤滋补餐"
+          "卤鸭腿饭+卤蛋豆干青菜套餐", "飘香拌面+扁肉（馄饨）经典双拼", "乌鸡炖罐+蒸饺两笼套餐", "鸡腿饭+党参鸽子汤滋补餐"
         ]
       },
       "兰州牛肉拉面": {
@@ -779,52 +928,98 @@
           "原味螺蛳粉+吸汁大炸蛋+鸭脚", "加辣螺蛳粉+卤猪蹄+腐竹加倍", "干捞螺蛳粉+肥牛卷+虎皮凤爪", "番茄螺蛳粉+香肠豆泡套餐"
         ]
       },
-      "脆皮五花肉卷饼": {
-        shop: "脆皮五花肉卷饼专门店",
+
+      // --- 奶茶饮料 ---
+      "霸王茶姬伯牙绝弦": {
+        shop: "霸王茶姬 CHAGEE",
         combos: [
-          "招牌爆汁脆皮五花肉双拼卷饼", "五花肉+里脊肉+烤肠全家福卷饼", "黑椒牛肉+脆皮五花肉双拼卷"
+          "伯牙绝弦（大杯·少冰·微糖）", "桂馥兰香（大杯·标准冰·三分糖）", "万里木兰（大杯·去冰·微糖）", "花田乌龙+白雾红尘双杯套餐"
         ]
       },
-      "铁板炒饭炒面": {
-        shop: "铁板烧炒饭炒面档",
+      "喜茶多肉葡萄": {
+        shop: "喜茶 HEYTEA",
         combos: [
-          "豪华海鲜蛋炒饭+里脊肉烤肠", "老干妈腊肠培根铁板炒面", "黑椒牛柳铁板炒河粉+煎蛋"
+          "经典多肉葡萄（少冰·少甜）", "烤黑糖波波牛乳茶", "芝芝莓莓（少冰·少少甜）", "轻芝茗茶·绿妍（去冰·不另加糖）"
         ]
       },
-      "韩式炸鸡啤酒": {
-        shop: "首尔炸鸡店",
+      "蜜雪冰城冰鲜柠檬水": {
+        shop: "蜜雪冰城",
         combos: [
-          "甜辣+蜂蜜芥末双拼无骨炸鸡", "雪花芝士炸鸡+年糕香肠拼盘", "蒜香酱油脆皮炸鸡+韩式泡菜炒饭"
+          "冰鲜柠檬水+满杯百香果双杯", "芝士奶盖四季春+珍珠奶茶", "棒打鲜橙+草莓摇摇奶昔", "黑糖珍珠圣代+冰鲜柠檬水"
         ]
       },
-      "轻食鸡胸肉沙拉": {
-        shop: "超级碗/轻食沙拉屋",
+      "瑞幸生椰拿铁": {
+        shop: "瑞幸咖啡 luckin coffee",
         combos: [
-          "黑椒慢煮鸡胸肉+藜麦牛油果沙拉", "香煎龙利鱼+南瓜紫薯荞麦面沙拉", "烟熏牛肉+温泉蛋低卡能量碗"
+          "生椰拿铁（冰·不另加糖）", "橙C美式（冰·标准甜）", "丝绒拿铁+提拉米苏大福下午茶", "椰云拿铁+生椰丝绒双杯特惠"
         ]
       },
-      "广式肠粉皇": {
-        shop: "银记/广式肠粉皇",
+      "古茗超A芝士葡萄": {
+        shop: "古茗 GOOD ME",
         combos: [
-          "招牌牛肉鸡蛋双拼布拉肠粉", "鲜虾仁叉烧肠粉+皮蛋瘦肉粥", "腊味双拼肠粉+广式蒸排骨"
+          "超A芝士葡萄（少冰·五分糖）", "布蕾脆脆奶芙（去冰·五分糖）", "龙井香青团（少冰·三分糖）", "大叔奶茶+百香双重奏双杯"
         ]
       },
-      "关东煮全家福": {
-        shop: "日式关东煮小铺",
+      "茶百道杨枝甘露": {
+        shop: "茶百道 ChaPanda",
         combos: [
-          "招牌8串豪华关东煮+乌冬面", "萝卜魔芋福袋鱼籽烧暖胃套餐", "辣汤关东煮+蟹柳鱼豆腐套餐"
+          "招牌杨枝甘露（少冰·五分糖）", "豆乳玉麒麟（去冰·微糖）", "茉莉奶绿加奥利奥碎", "乌漆嘛黑桑葚果茶"
         ]
       },
-      "烤冷面加肠": {
-        shop: "东北烤冷面摊",
+      "卡旺卡全套奶茶": {
+        shop: "卡旺卡 KAVONKA",
         combos: [
-          "双蛋双肠加辣条肉松豪华烤冷面", "芝士培根鸡柳双拼大份烤冷面", "经典酸甜辣烤冷面+里脊肉"
+          "招牌全套奶茶（去冰·三分糖）", "黑全套奶茶+红豆波波", "手舂冰柠红茶（少冰·半糖）", "杨枝甘露+全套奶茶双杯"
         ]
       },
-      "麦当劳板烧堡": {
-        shop: "麦当劳",
+
+      // --- 零食小吃甜点 ---
+      "杨枝甘露双皮奶": {
+        shop: "满记甜品 / 广式糖水铺",
         combos: [
-          "原味板烧鸡腿堡+中薯+可乐三件套", "双层吉士汉堡+麦辣鸡翅1+1随心配", "麦辣鸡腿堡+麦乐鸡5块豪华餐", "安格斯厚牛培根堡单人套餐"
+          "芒果杨枝甘露+红豆双皮奶", "芋圆烧仙草+椰汁西米露", "榴莲班戟+杨枝甘露豪华甜品", "桃胶皂角米炖雪燕滋补糖水"
+        ]
+      },
+      "提拉米苏巴斯克蛋糕": {
+        shop: "法式烘焙甜品屋",
+        combos: [
+          "经典原味流心巴斯克切角", "意式咖啡提拉米苏盒子蛋糕", "海盐奥利奥咸奶油千层蛋糕", "草莓奶油泡芙4只+巴斯克双拼"
+        ]
+      },
+      "芋泥麻薯波波杯": {
+        shop: "手作芋泥甜品铺",
+        combos: [
+          "肉松海苔芋泥麻薯波波杯", "奥利奥奶冻芋泥麻薯盒子", "紫米血糯米芋泥双皮奶"
+        ]
+      },
+      "冰糖葫芦草莓串": {
+        shop: "老北京冰糖葫芦 / 炒酸奶铺",
+        combos: [
+          "丹东红颜草莓冰糖葫芦2串", "糯米山药豆+晴王青提糖葫芦", "山楂夹核桃传统冰糖葫芦"
+        ]
+      },
+      "脆皮炸鲜奶鸡蛋仔": {
+        shop: "港式街头小吃档",
+        combos: [
+          "原味脆皮鸡蛋仔+爆浆炸鲜奶6块", "巧克力豆鸡蛋仔+港式咖喱鱼蛋", "抹茶红豆鸡蛋仔+冻柠茶下午茶"
+        ]
+      },
+      "章鱼小丸子拼臭豆腐": {
+        shop: "夜市人气小吃摊",
+        combos: [
+          "木鱼花章鱼小丸子8粒+长沙臭豆腐", "芝士肉松章鱼烧+狼牙土豆", "爆汁臭豆腐大份+酸梅汤"
+        ]
+      },
+      "绝味鸭脖卤味拼盘": {
+        shop: "绝味鸭脖 / 周黑鸭",
+        combos: [
+          "招牌甜辣鸭脖+鸭锁骨+毛豆拼盘", "黑鸭风味鸭翅+腐竹+莲藕追剧餐", "微辣鸭掌+鸭胗+海带结解馋盒"
+        ]
+      },
+      "詹记桃酥无水蜂蜜蛋糕": {
+        shop: "詹记宫廷桃酥",
+        combos: [
+          "招牌核桃酥+无水蜂蜜蛋糕礼盒", "海苔肉松小贝4枚+爆浆泡芙", "原味桃酥+绿豆冰糕下午茶"
         ]
       }
     };
@@ -832,6 +1027,12 @@
     function getShopForFood(foodName) {
       const entry = FOOD_COMBOS_DB[foodName];
       if (entry && entry.shop) return entry.shop;
+      if (foodName.includes("奶茶") || foodName.includes("拿铁") || foodName.includes("柠檬水")) {
+        return `${foodName.slice(0, 4)}连锁茶饮店`;
+      }
+      if (foodName.includes("包") || foodName.includes("油条") || foodName.includes("粥") || foodName.includes("稀饭")) {
+        return "周边人气早点铺";
+      }
       return `${foodName}人气门店`;
     }
 
@@ -840,12 +1041,26 @@
       if (entry && Array.isArray(entry.combos)) {
         return entry.combos;
       }
-      // 对于用户自定义或未收录的地方小吃，智能生成实用套餐选项
+      if (foodName.includes("奶茶") || foodName.includes("拿铁") || foodName.includes("果茶") || foodName.includes("柠檬水")) {
+        return [
+          `${foodName}（大杯·少冰·三分糖）`,
+          `${foodName}（中杯·去冰·标准甜）`,
+          `${foodName} + 脆波波/奶盖加料版`,
+          `${foodName} 双杯特惠分享装`
+        ];
+      }
+      if (foodName.includes("蛋糕") || foodName.includes("甜品") || foodName.includes("零食") || foodName.includes("小吃")) {
+        return [
+          `${foodName}（招牌单人解馋装）`,
+          `${foodName}（双拼豪华下午茶）`,
+          `${foodName} + 冰饮组合套餐`
+        ];
+      }
       return [
         `${foodName}（招牌经典单人套餐）`,
         `${foodName}（加料豪华双拼版）`,
         `${foodName} + 卤蛋/小菜满足餐`,
-        `${foodName}（微辣/原味双人分享餐）`
+        `${foodName}（双人分享餐）`
       ];
     }
 
@@ -859,28 +1074,42 @@
         hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
       }
 
-      let basePrice = 16 + (hash % 18); // 16 ~ 33 元基准起价
-      if (str.includes("套餐") || str.includes("双拼") || str.includes("豪华") || str.includes("半只") || str.includes("全家福")) {
-        basePrice += 6;
+      // 智能识别品类基准价格区间
+      const isDrink = /奶茶|拿铁|美式|柠檬水|果茶|杨枝甘露|烤奶|烧仙草|咖啡|双响炮|绝弦|葡萄/.test(str);
+      const isBreakfast = /包子|油条|稀饭|豆浆|豆腐脑|煎饼|小笼包|灌饼|水煎包|胡辣汤|手抓饼|米饺|烧饼/.test(str);
+      const isDessertSnack = /蛋糕|双皮奶|麻薯|糖葫芦|鸡蛋仔|小丸子|臭豆腐|鸭脖|蛋挞|薯片|辣条|桃酥|小贝|肠粉/.test(str);
+
+      let basePrice = 17 + (hash % 16); // 默认正餐 17 ~ 32 元
+      if (isDrink) {
+        basePrice = 7 + (hash % 13);    // 奶茶饮料 7 ~ 19 元
+      } else if (isBreakfast) {
+        basePrice = 8 + (hash % 10);    // 早餐早点 8 ~ 17 元
+      } else if (isDessertSnack) {
+        basePrice = 12 + (hash % 15);   // 小吃甜点 12 ~ 26 元
       }
-      if (str.includes("烤鸭") || str.includes("小龙虾") || str.includes("臭鳜鱼") || str.includes("狮子头") || str.includes("炸鸡")) {
-        basePrice += 5;
+
+      if (str.includes("双杯") || str.includes("双人") || str.includes("全家福") || str.includes("豪华") || str.includes("半只")) {
+        basePrice += isDrink ? 9 : 7;
+      }
+      if (str.includes("烤鸭") || str.includes("小龙虾") || str.includes("臭鳜鱼") || str.includes("火锅") || str.includes("铁锅炖")) {
+        basePrice += 8;
       }
 
       const offsets = {
-        meituan: (hash % 3) - 1,             // -1 ~ +1
-        jd: ((hash >> 2) % 4) - 1,           // -1 ~ +2
-        taobao: ((hash >> 4) % 4) - 2,       // -2 ~ +1
-        dianping: ((hash >> 6) % 5) - 1,     // -1 ~ +3
-        douyin: ((hash >> 8) % 5) - 3        // -3 ~ +1（团购券常有优惠）
+        meituan: (hash % 3) - 1,
+        jd: ((hash >> 2) % 4) - 1,
+        taobao: ((hash >> 4) % 4) - 2,
+        dianping: ((hash >> 6) % 5) - 1,
+        douyin: ((hash >> 8) % 5) - 3
       };
 
+      const minFloor = isDrink || isBreakfast ? 4.9 : 9.9;
       const rawPrices = {
-        meituan: Math.max(9.9, Number((basePrice + offsets.meituan + ((hash % 9) * 0.1)).toFixed(1))),
-        jd: Math.max(9.9, Number((basePrice + offsets.jd + (((hash >> 1) % 9) * 0.1)).toFixed(1))),
-        taobao: Math.max(9.9, Number((basePrice + offsets.taobao + (((hash >> 3) % 9) * 0.1)).toFixed(1))),
-        dianping: Math.max(11.9, Number((basePrice + offsets.dianping + (((hash >> 5) % 9) * 0.1)).toFixed(1))),
-        douyin: Math.max(8.9, Number((basePrice + offsets.douyin + (((hash >> 7) % 9) * 0.1)).toFixed(1)))
+        meituan: Math.max(minFloor, Number((basePrice + offsets.meituan + ((hash % 9) * 0.1)).toFixed(1))),
+        jd: Math.max(minFloor, Number((basePrice + offsets.jd + (((hash >> 1) % 9) * 0.1)).toFixed(1))),
+        taobao: Math.max(minFloor, Number((basePrice + offsets.taobao + (((hash >> 3) % 9) * 0.1)).toFixed(1))),
+        dianping: Math.max(minFloor + 1, Number((basePrice + offsets.dianping + (((hash >> 5) % 9) * 0.1)).toFixed(1))),
+        douyin: Math.max(minFloor - 1, Number((basePrice + offsets.douyin + (((hash >> 7) % 9) * 0.1)).toFixed(1)))
       };
 
       let lowestKey = "meituan";
@@ -952,7 +1181,6 @@
     }
 
     async function reverseGeocodeCoords(lat, lon) {
-      // 优先使用 BigDataCloud 免费逆地理编码接口（无需 Key，支持中文）
       try {
         const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=zh`);
         if (res.ok) {
@@ -961,13 +1189,10 @@
           const city = data.city || data.locality || "";
           const district = data.locality && data.locality !== city ? data.locality : "";
           const combined = [province, city, district].filter(Boolean).join("");
-          if (combined) {
-            return combined;
-          }
+          if (combined) return combined;
         }
       } catch (e) {}
 
-      // 备用：OpenStreetMap Nominatim 逆地理编码
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=zh-CN`);
         if (res.ok) {
@@ -1005,7 +1230,6 @@
         }
       } catch (e) {}
 
-      // 最终网络兜底：默认合肥经济学院周边
       const fallbackText = "安徽省合肥市 · 经济学院附近（默认）";
       updateLocationUI(fallbackText, "hefei", true);
       if (isManualTrigger) {
@@ -1033,12 +1257,10 @@
               showToast(`定位成功：${placeName}`, "📍");
             }
           } else {
-            // 拿到了经纬度但反查接口超时，退回 IP 定位
             fallbackIpLocation(isManualTrigger);
           }
         },
         () => {
-          // 用户拒绝权限或超时，平滑降级到 IP 定位
           fallbackIpLocation(isManualTrigger);
         },
         {
@@ -1084,7 +1306,7 @@
 
     /**
      * ==========================================
-     * 4. 数据持久化 & 场景预设切换
+     * 3. 数据持久化 & 场景预设切换
      * ==========================================
      */
     function loadData() {
@@ -1098,22 +1320,27 @@
 
       const presets = getPresetsForRegion(currentRegionKey);
       try {
-        const saved = JSON.parse(localStorage.getItem("hefei_food_wheel_v2"));
+        const saved = JSON.parse(localStorage.getItem("hefei_food_wheel_v3"));
         foods = Array.isArray(saved) && saved.length >= 2 ? saved : [...presets.all];
       } catch (e) {
         foods = [...presets.all];
       }
       updateLocationUI(currentLocationDisplay, currentRegionKey, false);
-      document.getElementById("presetAllBtn").innerText = `🔥 全部${foods.length}款`;
+      updateAllPresetBtnCount();
     }
 
     function saveData() {
       try {
-        localStorage.setItem("hefei_food_wheel_v2", JSON.stringify(foods));
+        localStorage.setItem("hefei_food_wheel_v3", JSON.stringify(foods));
       } catch (e) {}
     }
 
     function setActivePresetButton(key) {
+      currentPresetKey = key || "all";
+      const sceneTag = document.getElementById("currentSceneTag");
+      if (sceneTag) {
+        sceneTag.innerText = PRESET_NAMES[key] || "🎡 自定义转盘";
+      }
       document.querySelectorAll(".preset-btn").forEach(btn => {
         const active = btn.dataset.preset === key;
         btn.className = active
@@ -1129,11 +1356,9 @@
       saveData();
       renderTags();
       drawWheel();
-      if (key === "all") {
-        document.getElementById("presetAllBtn").innerText = `🔥 全部${foods.length}款`;
-      }
+      updateAllPresetBtnCount();
       setActivePresetButton(key);
-      showToast(`已切换分类，当前共 ${foods.length} 款美食`, "🍽️");
+      showToast(`已切换至「${PRESET_NAMES[key] || "全部"}」，共 ${foods.length} 款`, "🍽️");
     }
 
     function resetDefault() {
@@ -1147,7 +1372,7 @@
      */
     function renderTags() {
       const container = document.getElementById("tagsContainer");
-      document.getElementById("itemCountLabel").innerText = `当前共 ${foods.length} 款美食`;
+      document.getElementById("itemCountLabel").innerText = `共 ${foods.length} 款`;
       container.innerHTML = "";
       foods.forEach((food, index) => {
         const tag = document.createElement("span");
@@ -1165,11 +1390,11 @@
       const input = document.getElementById("foodInput");
       const val = input.value.trim();
       if (!val) {
-        showToast("请输入想吃的美食名称", "✍️");
+        showToast("请输入想吃的美食或饮品名称", "✍️");
         return;
       }
       if (foods.includes(val)) {
-        showToast("这个美食已经在转盘里啦！", "😉");
+        showToast("这个选项已经在转盘里啦！", "😉");
         return;
       }
       foods.push(val);
@@ -1183,7 +1408,7 @@
     function removeFood(index) {
       if (isSpinning) return;
       if (foods.length <= 2) {
-        showToast("转盘至少需要保留 2 款美食哦！", "⚠️");
+        showToast("转盘至少需要保留 2 个选项哦！", "⚠️");
         return;
       }
       const removed = foods.splice(index, 1)[0];
@@ -1195,14 +1420,14 @@
 
     /**
      * ==========================================
-     * 5. 响应式高清 Canvas 转盘绘制
+     * 5. 响应式高清 Canvas 转盘绘制（支持多选项清晰排版）
      * ==========================================
      */
     function resizeCanvas() {
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 2;
-      const size = Math.max(rect.width, 280);
+      const size = Math.max(rect.width, 300);
       canvas.width = size * dpr;
       canvas.height = size * dpr;
       drawWheel();
@@ -1220,8 +1445,9 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // 动态字体大小适配多选项
-      const baseFontSize = num > 20 ? w * 0.025 : num > 12 ? w * 0.031 : w * 0.038;
+      // 根据选项数量动态缩放字体，确保多选项时依然整洁不重叠
+      const baseFontSize = num > 45 ? w * 0.017 : num > 25 ? w * 0.021 : num > 14 ? w * 0.028 : w * 0.036;
+      const maxChars = num > 40 ? 6 : num > 20 ? 7 : 8;
 
       for (let i = 0; i < num; i++) {
         const startAngle = currentAngle + i * arc;
@@ -1234,7 +1460,7 @@
         ctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
         ctx.fill();
 
-        ctx.lineWidth = 2;
+        ctx.lineWidth = num > 40 ? 1 : 2;
         ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
         ctx.stroke();
 
@@ -1245,12 +1471,12 @@
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         ctx.fillStyle = "#ffffff";
-        ctx.font = `700 ${Math.round(baseFontSize)}px "PingFang SC", "Microsoft YaHei", sans-serif`;
-        ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-        ctx.shadowBlur = 4;
+        ctx.font = `700 ${Math.max(11, Math.round(baseFontSize))}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+        ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
+        ctx.shadowBlur = 3;
 
-        const label = foods[i].length > 8 ? foods[i].slice(0, 7) + "…" : foods[i];
-        ctx.fillText(label, radius * 0.88, 0);
+        const label = foods[i].length > maxChars ? foods[i].slice(0, maxChars - 1) + "…" : foods[i];
+        ctx.fillText(label, radius * 0.91, 0);
         ctx.restore();
       }
     }
@@ -1263,7 +1489,6 @@
     function getCurrentPointerIndex() {
       const num = foods.length;
       const arc = (2 * Math.PI) / num;
-      // 指针固定在正上方 (3 * PI / 2)
       const normalized = (1.5 * Math.PI - (currentAngle % (2 * Math.PI)) + 4 * Math.PI) % (2 * Math.PI);
       return Math.floor(normalized / arc) % num;
     }
@@ -1289,7 +1514,6 @@
       function animate(now) {
         const elapsed = now - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        // easeOutQuart 平滑减速
         const ease = 1 - Math.pow(1 - progress, 4);
         currentAngle = startAngle + totalRotation * ease;
         drawWheel();
@@ -1354,7 +1578,6 @@
       const combos = getCombosForFood(foodName);
       container.innerHTML = "";
 
-      // 默认全部选项芯片（恢复只搜店名/品类）
       const defaultChip = document.createElement("button");
       defaultChip.className = "combo-chip px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-xs transition cursor-pointer";
       defaultChip.innerText = `✨ 全部「${foodName}」`;
@@ -1381,7 +1604,7 @@
       if (clickedBtn) {
         clickedBtn.className = "combo-chip px-2.5 py-1.5 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-xs transition cursor-pointer text-left";
       }
-      showToast(`已选定套餐「${searchKeyword}」，点击下方平台即可搜索`, "🍱");
+      showToast(`已选定「${searchKeyword}」，点击下方平台即可搜索`, "🍱");
     }
 
     function spinCombosOnWheel() {
@@ -1393,12 +1616,9 @@
       drawWheel();
       setActivePresetButton("");
       dismissContinuePrompt();
-      showToast(`已将「${baseSelectedFood}」的 ${combos.length} 款套餐放入转盘！点击「开始」抽取具体套餐`, "🎡");
+      showToast(`已将「${baseSelectedFood}」的 ${combos.length} 款组合放入转盘！点击「开始」抽取`, "🎡");
     }
 
-    /**
-     * 展示跳转后/返回后“是否继续在当前家选择套餐和种类”的引导提示
-     */
     function showContinueStorePrompt(platformName = "", isReturnFromApp = false) {
       const promptEl = document.getElementById("continueStorePrompt");
       const titleEl = document.getElementById("continuePromptTitle");
@@ -1407,11 +1627,11 @@
       if (!promptEl || !baseSelectedFood) return;
 
       if (isReturnFromApp) {
-        titleEl.innerText = `欢迎回来！是否继续在「${baseSelectedShop}（${baseSelectedFood}）」选择套餐和种类？`;
-        descEl.innerText = `刚刚${platformName ? "已前往" + platformName : "已跳转"}，你可以继续在「${baseSelectedShop}」挑具体套餐/种类，或换一家重新抽取。`;
+        titleEl.innerText = `欢迎回来！是否继续在「${baseSelectedShop}（${baseSelectedFood}）」选择套餐和口味？`;
+        descEl.innerText = `刚刚${platformName ? "已前往" + platformName : "已跳转"}，你可以继续在「${baseSelectedShop}」挑具体套餐，或换一家重新抽取。`;
       } else {
-        titleEl.innerText = `已发起${platformName || "平台"}跳转！是否继续在「${baseSelectedShop}（${baseSelectedFood}）」选择套餐和种类？`;
-        descEl.innerText = `如果还没定好具体吃哪款，可以直接在下方快选「${baseSelectedShop}」的套餐/种类，或把它们放进转盘再转一次。`;
+        titleEl.innerText = `已发起${platformName || "平台"}跳转！是否继续在「${baseSelectedShop}（${baseSelectedFood}）」选择套餐和口味？`;
+        descEl.innerText = `如果还没定好具体吃哪款，可以直接在下方快选「${baseSelectedShop}」的套餐/口味，或放进转盘再转一次。`;
       }
 
       if (quickBox) {
@@ -1449,17 +1669,17 @@
         comboSec.classList.add("ring-2", "ring-rose-400");
         setTimeout(() => comboSec.classList.remove("ring-2", "ring-rose-400"), 1200);
       }
-      showToast(`请在「${baseSelectedFood}」下方选择喜欢的套餐或种类`, "🍱");
+      showToast(`请在「${baseSelectedFood}」下方选择喜欢的套餐或口味`, "🍱");
     }
 
     function spinAnotherStore() {
       dismissContinuePrompt();
       const presets = getPresetsForRegion(currentRegionKey);
-      foods = [...presets.all];
+      foods = [...(presets[currentPresetKey] || presets.all)];
       saveData();
       renderTags();
       drawWheel();
-      setActivePresetButton("all");
+      setActivePresetButton(currentPresetKey);
       if (spinBtn && !isSpinning) {
         spinBtn.click();
       }
@@ -1467,7 +1687,7 @@
 
     /**
      * ==========================================
-     * 7. URL Scheme 唤醒本地 App（美团/京东/淘宝/点评/抖音）+ 网页版与剪贴板兜底
+     * 7. URL Scheme 唤醒本地 App + 网页版与剪贴板兜底
      * ==========================================
      */
     function copyFoodToClipboard(text) {
@@ -1485,11 +1705,10 @@
 
     function jumpToApp(platform) {
       if (!selectedFood) {
-        showToast("请先转动转盘选择一款美食哦！", "🎡");
+        showToast("请先转动转盘选择一个美食或饮品哦！", "🎡");
         return;
       }
 
-      // 1. 第一时间把菜名复制到剪贴板，方便去任意 App 直接粘贴搜索
       copyFoodToClipboard(selectedFood);
 
       const kw = encodeURIComponent(selectedFood);
@@ -1521,7 +1740,7 @@
         dianping: {
           name: "大众点评",
           appUrl: `dianping://searchshoplist?keyword=${kw}`,
-          webUrl: `https://www.baidu.com/s?wd=${encodeURIComponent(cityKw + " 大众点评 美食")}`
+          webUrl: `https://www.baidu.com/s?wd=${encodeURIComponent(cityKw + " 大众点评")}`
         },
         douyin: {
           name: "抖音团购",
@@ -1533,7 +1752,6 @@
       const target = platformMap[platform];
       if (!target) return;
 
-      // 2. 更新并显示兜底直达栏（防止沙盒 iframe 或微信拦截异步弹窗）
       const fallbackBanner = document.getElementById("fallbackBanner");
       const fallbackAppLink = document.getElementById("fallbackAppLink");
       const fallbackWaimaiLink = document.getElementById("fallbackWaimaiLink");
@@ -1550,10 +1768,7 @@
       }
 
       fallbackBanner.classList.remove("hidden");
-
-      // 弹出“是否继续在当前家选择套餐和种类”提示
       showContinueStorePrompt(target.name, false);
-
       showToast(`已复制「${selectedFood}」，正在尝试打开${target.name}...`, "📋");
 
       const startTime = Date.now();
@@ -1563,13 +1778,11 @@
         if (document.hidden) {
           hasLeftPage = true;
         } else if (hasLeftPage && baseSelectedFood) {
-          // 从外部 App/网页返回当前页面时，再次贴心提醒是否继续在当前家挑套餐/种类
           showContinueStorePrompt(target.name, true);
         }
       };
       document.addEventListener("visibilitychange", onVisibilityChange);
 
-      // 3. 检测是否处于受限的 iframe 沙盒中
       const isInIframe = window.self !== window.top;
       if (!isInIframe) {
         try {
@@ -1577,7 +1790,6 @@
         } catch (e) {}
       }
 
-      // 4. 若 1.5 秒内未离开当前页面，尝试打开网页版；若被拦截则由上方的 fallbackBanner 兜底
       setTimeout(() => {
         document.removeEventListener("visibilitychange", onVisibilityChange);
         const elapsed = Date.now() - startTime;
@@ -1595,16 +1807,24 @@
     }
 
     /**
-     * 一键下载当前完整 HTML 文件到本地（方便发送到手机浏览器正常唤醒 App）
+     * 一键下载纯净 HTML 文件到本地
      */
     function downloadHtmlFile() {
       try {
-        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const cloneDoc = document.documentElement.cloneNode(true);
+        const resCard = cloneDoc.querySelector("#resultCard");
+        if (resCard) resCard.classList.add("hidden");
+        const fbBanner = cloneDoc.querySelector("#fallbackBanner");
+        if (fbBanner) fbBanner.classList.add("hidden");
+        const promptEl = cloneDoc.querySelector("#continueStorePrompt");
+        if (promptEl) promptEl.classList.add("hidden");
+
+        const htmlContent = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
         const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "杨子今天吃什么_美食转盘.html";
+        a.download = "杨子今天吃什么_全时段美食转盘.html";
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1625,7 +1845,6 @@
       loadData();
       renderTags();
       resizeCanvas();
-      // 页面加载时自动尝试定位当前位置
       detectUserLocation(false);
     });
   </script>
